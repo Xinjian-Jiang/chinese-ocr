@@ -1,0 +1,24 @@
+# Python 3.12。版本是开发和测试时实际用的版本。
+# 重建：python3.12 -m venv venv && ./venv/bin/pip install -r requirements.txt
+#       然后把 src/ 注册进虚拟环境：echo "$PWD/src" > venv/lib/python3.12/site-packages/ocr_src.pth
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# 推理（ocr_lite.py，只用 CPU）
+numpy==2.5.4
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+
+# 训练、显卡推理、导出 ONNX
+torch==2.11.0+cu128
+onnx==1.23.2
+onnxscript==0.7.2
+
+# 数据合成和评测
+fonttools==4.68.0
+pyarrow==26.0.1
+rapidfuzz==3.14.6
+zhconv==1.4.3
+
+# 不在 pip 里的外部程序：browser_test.py 要用 Chrome / Chromium / Edge 渲染测试页，
+# 和 tesseract 对比时要装 tesseract（data/tessdata 里放了 chi_sim、eng 两个语言包）

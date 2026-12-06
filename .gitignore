@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+runs/
+
+# 模型放在 GitHub Release 上：python -I src/fetch_data.py models
+models/*.onnx
+models/*.pt
+
+# 素材全部由 src/fetch_data.py 下载或由脚本生成，进 git 的只有下载清单和字符集
+data/*
+!data/sources.json
+!data/charset.txt
+
+# C++ 版编译出来的程序
+cpp/ocr
